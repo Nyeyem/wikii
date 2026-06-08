@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MLBB Wiki - Win Rate & Pick Rate Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Match Statistics Dashboard</h1>
+    
+    <!-- Clean, non-distracting navigation bar -->
+    <div class="nav-container" style="border:none; justify-content:center; margin-bottom: 20px; gap: 12px;">
+        <a href="index.html" class="nav-link">🏠 Back to Home</a>
+    </div>
+
+    <!-- NEW: Dynamic Global Summary & Role Distribution Dashboard Row -->
+    <div id="globalStatsSummaryDeck" style="max-width: 1400px; margin: 0 auto 30px auto; padding: 0 20px; display: flex; flex-direction: column; gap: 15px;">
+        <div style="background: #121824; border: 1px solid #202e47; border-radius: 6px; padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; box-sizing: border-box;">
+            
+            <!-- Overall KPIs Block -->
+            <div style="display: flex; flex-direction: column; justify-content: center; border-right: 1px solid #1c2638; padding-right: 10px;">
+                <span style="color: #64748b; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">Global Performance</span>
+                <div style="font-size: 24px; font-weight: 800; color: #ffffff;" id="globalTotalGames">0 <span style="font-size: 13px; color: #8fa3c7; font-weight: 600;">Matches Played</span></div>
+                <div style="font-size: 18px; font-weight: 800; color: #f3ad36; margin-top: 2px;" id="globalWinRate">0% <span style="font-size: 11px; color: #64748b; font-weight: 700; text-transform: uppercase;">Total WR</span></div>
+            </div>
+
+            <!-- Dynamic Role Picker Counter Badges -->
+            <div style="grid-column: span 3; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: flex-start;">
+                <div style="width: 100%; color: #8fa3c7; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: -2px;">Role Allocation Counts:</div>
+                <div style="background: #0b0e14; border: 1px solid #1c2638; padding: 8px 14px; border-radius: 4px; font-size: 12px; font-weight: 700; color: #ffffff;">⚔️ Assassin: <span id="countRoleAssassin" style="color: #00f2fe; margin-left: 4px;">0</span></div>
+                <div style="background: #0b0e14; border: 1px solid #1c2638; padding: 8px 14px; border-radius: 4px; font-size: 12px; font-weight: 700; color: #ffffff;">🔮 Mage: <span id="countRoleMage" style="color: #00f2fe; margin-left: 4px;">0</span></div>
+                <div style="background: #0b0e14; border: 1px solid #1c2638; padding: 8px 14px; border-radius: 4px; font-size: 12px; font-weight: 700; color: #ffffff;">🏹 Marksman: <span id="countRoleMarksman" style="color: #00f2fe; margin-left: 4px;">0</span></div>
+                <div style="background: #0b0e14; border: 1px solid #1c2638; padding: 8px 14px; border-radius: 4px; font-size: 12px; font-weight: 700; color: #ffffff;">🛡️ Fighter: <span id="countRoleFighter" style="color: #00f2fe; margin-left: 4px;">0</span></div>
+                <div style="background: #0b0e14; border: 1px solid #1c2638; padding: 8px 14px; border-radius: 4px; font-size: 12px; font-weight: 700; color: #ffffff;">🧱 Tank: <span id="countRoleTank" style="color: #00f2fe; margin-left: 4px;">0</span></div>
+                <div style="background: #0b0e14; border: 1px solid #1c2638; padding: 8px 14px; border-radius: 4px; font-size: 12px; font-weight: 700; color: #ffffff;">💖 Support: <span id="countRoleSupport" style="color: #00f2fe; margin-left: 4px;">0</span></div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="stats-grid-wrapper" style="display: grid; grid-template-columns: 1fr 2fr; gap: 24px; max-width: 1400px; margin: 0 auto; padding: 0 20px;">
+        
+        <!-- LEFT SIDEBAR: LOG MATCH FORM & TIMELINE FEED -->
+        <div class="card" style="justify-content: flex-start; height: fit-content; min-height: auto;">
+            <h2 style="color: #ffffff; font-size: 1.4rem; margin-top: 0; margin-bottom: 15px; border-bottom: 1px solid #202e47; padding-bottom: 8px;">⚔️ Log a Recent Match</h2>
+            <form id="matchForm" style="max-width: 100%; padding: 0; background: transparent; border: none; box-shadow: none; margin: 0;">
+                <label for="matchHeroSelect" style="display: block; color: #8fa3c7; font-size: 12px; font-weight: 700; text-transform: uppercase; margin-bottom: 6px;">Select Hero Played:</label>
+                <select id="matchHeroSelect" required style="width: 100%; background: #121824; border: 1px solid #232f46; padding: 10px; color: #fff; border-radius: 4px; margin-bottom: 15px; font-weight: 600;">
+                    <option value="">Loading Hero Database...</option>
+                </select>
+
+                <label class="outcome-title">Match Outcome:</label>
+                <div class="outcome-btn-group">
+                    <label class="outcome-card win-card">
+                        <input type="radio" name="matchOutcome" value="WIN" checked>
+                        <span>WIN</span>
+                    </label>
+                    <label class="outcome-card loss-card">
+                        <input type="radio" name="matchOutcome" value="LOSS">
+                        <span>LOSS</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="nav-link" style="width: 100%; text-align: center; background: #f3ad36; color: #0b0e14; border: none; padding: 12px; font-weight: 800; font-size: 13px; cursor: pointer; border-radius: 4px;">💾 Submit Match Record</button>
+            </form>
+
+            <!-- RECENT MATCH HISTORY TIMELINE FEED CONTAINER -->
+            <div style="margin-top: 30px; border-top: 1px solid #202e47; padding-top: 20px;">
+                <h3 style="color: #8fa3c7; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;">🕒 Recent Match Logs (Latest 5)</h3>
+                <div id="recentHistoryFeed" style="display: flex; flex-direction: column; gap: 8px;">
+                    <!-- Dynamic history logs render here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT MAIN WINDOW: METRICS MATRIX LEADERBOARD -->
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div class="card" style="min-height: auto; padding: 24px;">
+                
+                <div style="margin-bottom: 15px; border-bottom: 1px solid #202e47; padding-bottom: 8px;">
+                    <h2 style="color: #ffffff; font-size: 1.4rem; margin: 0;">📊 Hero Performance Matrix</h2>
+                </div>
+
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14px;">
+                        <thead>
+                            <tr style="border-bottom: 2px solid #202e47; color: #50617a; text-transform: uppercase; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; user-select: none;">
+                                <th onclick="sortMatrix('name')" style="padding: 12px 8px; cursor: pointer; transition: color 0.2s;">Hero Identity ↕️</th>
+                                <th onclick="sortMatrix('matches')" style="padding: 12px 8px; text-align: center; cursor: pointer; transition: color 0.2s;">Matches ↕️</th>
+                                <th onclick="sortMatrix('wins')" style="padding: 12px 8px; text-align: center; cursor: pointer; transition: color 0.2s;">Wins ↕️</th>
+                                <th onclick="sortMatrix('losses')" style="padding: 12px 8px; text-align: center; cursor: pointer; transition: color 0.2s;">Losses ↕️</th>
+                                <th onclick="sortMatrix('winRate')" style="padding: 12px 8px; text-align: center; cursor: pointer; transition: color 0.2s;">Win Rate ↕️</th>
+                                <th onclick="sortMatrix('pickRate')" style="padding: 12px 8px; text-align: center; cursor: pointer; transition: color 0.2s;">Pick Rate ↕️</th>
+                            </tr>
+                        </thead>
+                        <tbody id="metricsTableBody" style="color: #cbd5e1; font-weight: 600;">
+                            <!-- Dynamic stats rows insert here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- RESET TRACKER BUTTON -->
+            <button id="resetStatsBtn" style="align-self: flex-end; background: transparent; color: #64748b; border: 1px solid #202e47; padding: 6px 12px; font-size: 11px; border-radius: 4px; cursor: pointer; font-weight: 700; text-transform: uppercase; transition: all 0.2s;">Wipe Match History Data</button>
+        </div>
+
+    </div>
+
+    <script src="stats.js"></script>
+</body>
+</html>

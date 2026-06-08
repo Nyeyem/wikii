@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MLBB Hero Wiki</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Mobile Legends Hero Wiki</h1>
+    
+    <!-- Updated Navigation Container to hold both routes -->
+    <div class="nav-container" style="border:none; justify-content:center; margin-bottom: 15px; gap: 12px;">
+        <a href="admin.html" class="nav-link">➕ Open Admin Form</a>
+        <a href="tier-list.html" class="nav-link" style="background: rgba(243, 173, 54, 0.15); border-color: #f3ad36;">📋 View Tier List</a>
+        <a href="stats.html" class="nav-link" style="background: rgba(0, 242, 254, 0.1); border-color: #00f2fe;">📊 Match Stats Tracker</a>
+    </div>
+
+    <!-- NEW: PRO BUILDS META DISCLAIMER BANNER -->
+    <div class="wiki-disclaimer">
+        <span>⚠️ <strong>Meta Disclaimer:</strong> All core equipment paths, battle spells, and emblem configurations compiled in this archive are structured directly from active pro-player setups, MPL tournament drafts, and high-mythic competitive benchmarks. Adjust situational items based on your matchup.</span>
+    </div>
+    
+    <!-- Role Filtering Navigation Bar -->
+    <div class="filter-container" id="filterContainer">
+        <button class="filter-btn active" data-role="All">All Roles</button>
+        <button class="filter-btn" data-role="Assassin">Assassins</button>
+        <button class="filter-btn" data-role="Mage">Mages</button>
+        <button class="filter-btn" data-role="Marksman">Marksmen</button>
+        <button class="filter-btn" data-role="Fighter">Fighters</button>
+        <button class="filter-btn" data-role="Tank">Tanks</button>
+        <button class="filter-btn" data-role="Support">Supports</button>
+    </div>
+
+    <div class="filter-container" id="laneFilterContainer" style="margin-top: -15px; margin-bottom: 30px;">
+        <button class="lane-filter-btn active" data-lane="All">All Lanes</button>
+        <button class="lane-filter-btn" data-lane="Gold Lane">Gold Lane</button>
+        <button class="lane-filter-btn" data-lane="EXP Lane">EXP Lane</button>
+        <button class="lane-filter-btn" data-lane="Mid Lane">Mid Lane</button>
+        <button class="lane-filter-btn" data-lane="Jungle">Jungle</button>
+        <button class="lane-filter-btn" data-lane="Roam">Roam</button>
+    </div>
+    
+    <div class="grid" id="heroContainer"></div>
+
+    <script src="items.js"></script>
+    <script src="spells.js"></script>
+    <script src="wiki.js"></script>
+</body>
+</html>

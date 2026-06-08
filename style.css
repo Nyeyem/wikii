@@ -1,0 +1,757 @@
+/* Global Base Themes */
+body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    /* Deep background color inspired by the MLBB main menu canvas */
+    background: #0b0e14; 
+    color: #cbd5e1; 
+    margin: 0; 
+    padding: 40px; 
+}
+
+h1 { 
+    text-align: center; 
+    /* Signature bright MLBB title gold text string gradient style */
+    color: #f3ad36; 
+    font-size: 2.5rem; 
+    margin-bottom: 30px; 
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px rgba(243, 173, 54, 0.3);
+}
+
+/* Nav Bar Utilities (admin.html Interface elements) */
+.nav-container { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    /* CHANGED: Increased max-width to let links spread out on wide screens */
+    max-width: 750px; 
+    border-bottom: 2px solid #b88a3e; 
+    padding-bottom: 10px; 
+    margin: 0 auto 30px auto;
+}
+
+.nav-container h2 { 
+    color: #f3ad36; 
+    margin: 0; 
+    text-transform: uppercase;
+    font-size: 1.4rem;
+}
+
+.nav-link { 
+    color: #f3ad36; 
+    text-decoration: none; 
+    font-weight: bold; 
+    font-size: 14px; 
+    border: 1px solid #b88a3e; 
+    padding: 8px 16px; /* Slightly adjusted padding for better link symmetry */
+    border-radius: 4px; 
+    background: rgba(184, 138, 62, 0.1);
+    transition: 0.2s; 
+    
+    /* NEW: Locks text onto a single row and prevents structural collapsing */
+    white-space: nowrap; 
+}
+
+.nav-link:hover { 
+    background: #f3ad36; 
+    color: #0b0e14; 
+    box-shadow: 0 0 10px rgba(243, 173, 54, 0.5);
+}
+
+/* Form Management Elements (admin.html) */
+form { 
+    max-width: 500px; 
+    background: #121824; 
+    border: 1px solid #232f46;
+    padding: 25px; 
+    border-radius: 8px; 
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5); 
+    margin: 20px auto 0 auto; 
+}
+
+label { 
+    display: block; 
+    margin-top: 15px; 
+    font-weight: bold; 
+    font-size: 14px; 
+    color: #8fa3c7; 
+}
+
+input, select, .form-btn { 
+    width: 100%; 
+    margin-top: 5px; 
+    padding: 12px; 
+    border-radius: 4px; 
+    border: 1px solid #232f46; 
+    background: #0b0e14; 
+    color: #fff; 
+    box-sizing: border-box; 
+}
+
+input:focus, select:focus { 
+    border-color: #f3ad36; 
+    outline: none; 
+    box-shadow: 0 0 5px rgba(243, 173, 54, 0.3);
+}
+
+.item-grid { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 10px; 
+}
+
+.form-btn { 
+    background: linear-gradient(135deg, #f3ad36, #b88a3e);
+    color: #0b0e14; 
+    font-weight: bold; 
+    font-size: 16px; 
+    cursor: pointer; 
+    border: none; 
+    margin-top: 25px; 
+    text-transform: uppercase;
+    transition: 0.2s; 
+}
+
+.form-btn:hover { 
+    filter: brightness(1.2);
+    box-shadow: 0 0 15px rgba(243, 173, 54, 0.4);
+}
+
+/* ==========================================================================
+   PERFECT 3-COLUMN BUILD ARCHITECTURE
+   ========================================================================== */
+
+/* 1. The Main Track Grid Container (Locks layout to 3 columns max) */
+.grid { 
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 25px; /* Increased from 20px to give the cards more breathing room between each other */
+    max-width: 1440px; /* Increased from 1200px to expand the overall width of the entire dashboard */
+    margin: 0 auto; 
+}
+
+/* 2. Proportional Grid Cards */
+.card { 
+    display: flex;
+    flex-direction: column; 
+    background: radial-gradient(circle at top left, #161f30, #101622); 
+    border: 1px solid #202e47; 
+    border-top: 4px solid #f3ad36; /* Clean header accent bar */
+    border-radius: 8px; 
+    padding: 22px; 
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4); 
+    justify-content: space-between;
+}
+
+/* Main inner content stack */
+.hero-main-content {
+    display: flex;
+    flex-direction: column; 
+    gap: 18px;
+    width: 100%;
+}
+
+/* 3. Identity Header Layout (Title left, buttons right) */
+.hero-info-section {
+    display: flex;
+    flex-direction: row;
+    align-items: center; 
+    justify-content: space-between; 
+    border-bottom: 1px solid #202e47; 
+    padding-bottom: 12px;
+    width: 100%;
+}
+
+.hero-identity-column {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.hero-info-section h3 { 
+    margin: 0; 
+    font-size: 1.6rem; /* Restored back to a strong prominence size */
+    color: #ffffff; 
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.badge-row {
+    display: flex;
+    gap: 6px;
+}
+
+.role-badge { 
+    display: inline-block; 
+    background: rgba(0, 242, 254, 0.1); 
+    color: #00f2fe; 
+    border: 1px solid rgba(0, 242, 254, 0.3);
+    padding: 3px 8px; 
+    border-radius: 4px; 
+    font-size: 10px; 
+    font-weight: 700; 
+    text-transform: uppercase;
+}
+
+.secondary-badge {
+    background: rgba(203, 213, 225, 0.05);
+    color: #94a3b8;
+    border: 1px solid rgba(203, 213, 225, 0.1);
+}
+
+/* ==========================================================================
+   MAP LANE POSITIONING BADGES STYLES
+   ========================================================================== */
+.lane-badge {
+    display: inline-block; 
+    padding: 3px 8px; 
+    border-radius: 4px; 
+    font-size: 10px; 
+    font-weight: 700; 
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Individual Map Lane Theme Specifications */
+.lane-gold-lane {
+    background: rgba(243, 173, 54, 0.1);
+    color: #f3ad36; /* Marksman Gold */
+    border: 1px solid rgba(243, 173, 54, 0.25);
+}
+
+.lane-exp-lane {
+    background: rgba(211, 84, 0, 0.1);
+    color: #e67e22; /* Fighter Orange-Rust */
+    border: 1px solid rgba(211, 84, 0, 0.25);
+}
+
+.lane-mid-lane {
+    background: rgba(165, 94, 234, 0.1);
+    color: #a55eea; /* Mage Purple */
+    border: 1px solid rgba(165, 94, 234, 0.25);
+}
+
+.lane-jungle {
+    background: rgba(46, 213, 115, 0.1);
+    color: #2ed573; /* Retribution Jungle Green */
+    border: 1px solid rgba(46, 213, 115, 0.25);
+}
+
+.lane-roam {
+    background: rgba(52, 152, 219, 0.1);
+    color: #3498db; /* Map Roamer Blue Sky */
+    border: 1px solid rgba(52, 152, 219, 0.25);
+}
+
+/* 4. Build Sections */
+.hero-build-details {
+    display: flex;
+    flex-direction: column; 
+    gap: 14px; 
+}
+
+.build-section {
+    display: flex;
+    flex-direction: column; 
+    align-items: flex-start;
+}
+
+.section-title { 
+    font-size: 10px; 
+    text-transform: uppercase; 
+    color: #64748b; 
+    letter-spacing: 1px; 
+    margin-bottom: 6px; 
+    font-weight: 700; 
+}
+
+/* 5. Core Equipment Row Flow (Comfortably handles inline wrap) */
+.item-list { 
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap; /* Allows wrap if an item name is exceptionally long */
+    gap: 6px; 
+    margin: 0; 
+    padding: 0; 
+    list-style: none; 
+    width: 100%;
+}
+
+.item-list li { 
+    background: #0b0e14; 
+    border: 1px solid #23324a; 
+    color: #e2e8f0;
+    padding: 6px 10px; 
+    border-radius: 4px; 
+    font-size: 12px; 
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* 6. Text Descriptions */
+.meta-text { 
+    font-size: 13px; 
+    color: #cbd5e1;
+    font-weight: 600;
+    margin: 0;
+}
+
+.emblem-grid {
+    display: flex;
+    flex-direction: column; 
+    gap: 4px;
+}
+
+.emblem-grid > div {
+    font-size: 12px;
+}
+
+.emblem-grid .lbl {
+    color: #475569; 
+    font-weight: 700;
+    margin-right: 4px;
+    text-transform: uppercase;
+    font-size: 10px;
+}
+
+/* 7. Action Control Buttons (Top right layout cluster) */
+.card-actions { 
+    display: flex; 
+    flex-direction: row; 
+    gap: 6px; 
+}
+
+.btn-edit, .btn-delete { 
+    padding: 6px 12px; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    font-weight: 700; 
+    font-size: 10px; 
+    text-align: center;
+    text-transform: uppercase;
+    transition: all 0.2s;
+}
+
+.btn-edit { 
+    background: #232f46; 
+    color: #8fa3c7; 
+    border: 1px solid #232f46; 
+    text-decoration: none; 
+}
+
+.btn-edit:hover { 
+    background: #2a3b59; 
+    color: #fff;
+    border-color: #38bdf8; 
+}
+
+.btn-delete { 
+    background: transparent; 
+    color: #64748b; 
+    border: 1px solid transparent; 
+}
+
+.btn-delete:hover { 
+    color: #ef4444; 
+    background: rgba(239, 68, 68, 0.1);
+}
+
+.no-data { 
+    text-align: center; 
+    color: #64748b; 
+    font-size: 1.2rem; 
+    padding: 40px;
+}
+
+/* Responsive Fallback: Drops down to 1 card per line on phone screens */
+@media (max-width: 800px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* ==========================================================================
+   ROLE FILTER INTERFACE COMPONENT
+   ========================================================================== */
+.filter-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.filter-btn {
+    background: #121824;
+    color: #8fa3c7;
+    border: 1px solid #232f46;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.filter-btn:hover {
+    color: #ffffff;
+    border-color: #38bdf8;
+    background: #162238;
+}
+
+/* Style for the currently active filter option */
+.filter-btn.active {
+    background: rgba(243, 173, 54, 0.15);
+    color: #f3ad36;
+    border-color: #f3ad36;
+    box-shadow: 0 0 10px rgba(243, 173, 54, 0.2);
+}
+/* ==========================================================================
+   METAGAME RANKINGS LEADERBOARD ROWS (tier-list.html)
+   ========================================================================== */
+.tier-list-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+/* Individual horizontal row block */
+.tier-row {
+    display: flex;
+    flex-direction: row;
+    background: #121824;
+    border: 1px solid #232f46;
+    border-radius: 6px;
+    overflow: hidden;
+    min-height: 80px;
+}
+
+/* Hard locked, high contrast left side labels boxes tracking categories */
+.tier-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 90px;
+    font-size: 24px;
+    font-weight: 900;
+    color: #0b0e14;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+    flex-shrink: 0;
+}
+
+/* Traditional Tier Colors Overlays */
+.s-plus-color { background: #ff4757; } /* Neon Crimson Red */
+.s-color      { background: #ffa502; } /* Vibrant Esport Gold Amber */
+.a-color      { background: #2ed573; } /* Emerald Green */
+.b-color      { background: #1e90ff; } /* Radiant Blue */
+.c-color      { background: #a55eea; } /* Sleek Mage Purple */
+.d-color      { background: #57606f; } /* Dark Charcoal Steel Gray */
+
+/* Inner grid collection holding actual hero item assets side-by-side */
+.tier-heroes-container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 10px 20px;
+    gap: 10px;
+    flex: 1;
+}
+
+/* Mini custom clickable hero chips layout definitions */
+.tier-hero-chip {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #161f30;
+    border: 1px solid #23324a;
+    border-radius: 4px;
+    padding: 8px 16px;
+    min-width: 110px;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.2s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+.tier-hero-chip:hover {
+    transform: translateY(-2px);
+    border-color: #f3ad36;
+    box-shadow: 0 0 10px rgba(243, 173, 54, 0.3);
+}
+
+.chip-name {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.chip-role {
+    color: #00f2fe;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.tier-empty-text {
+    color: #475569;
+    font-size: 13px;
+    font-style: italic;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   UPGRADED GHOST TIER BADGE MATCHING THE EDIT BUTTON SIZE
+   ========================================================================== */
+.mini-tier-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* Matches exact button spacing, font styling, and text properties */
+    padding: 6px 16px; 
+    border-radius: 4px; 
+    font-weight: 700; 
+    font-size: 11px; 
+    text-align: center;
+    text-transform: uppercase;
+    box-sizing: border-box;
+    height: auto; /* Lets padding handle matching the button height */
+    min-width: 65px; /* Ensures a clean width baseline similar to "EDIT" */
+    
+    /* Removes the solid background color to match the ghost style */
+    background: transparent; 
+    box-shadow: none;
+}
+
+/* Dynamic Text & Border color overrides using your existing tier trackers */
+.mini-tier-badge.s-plus-color {
+    color: #ff4757;
+    border: 1px solid rgba(255, 71, 87, 0.4);
+}
+
+.mini-tier-badge.s-color {
+    color: #ffa502;
+    border: 1px solid rgba(255, 165, 2, 0.4);
+}
+
+.mini-tier-badge.a-color {
+    color: #2ed573;
+    border: 1px solid rgba(46, 213, 115, 0.4);
+}
+
+.mini-tier-badge.b-color {
+    color: #1e90ff;
+    border: 1px solid rgba(30, 144, 255, 0.4);
+}
+
+.mini-tier-badge.c-color {
+    color: #a55eea;
+    border: 1px solid rgba(165, 94, 234, 0.4);
+}
+
+.mini-tier-badge.d-color {
+    color: #95a5a6;
+    border: 1px solid rgba(87, 96, 111, 0.4);
+}
+
+/* ==========================================================================
+   STATS OUTCOME BUTTONS ALIGNMENT ENGINE (PREMIUM UPGRADE)
+   ========================================================================== */
+.outcome-title {
+    display: block; 
+    color: #8fa3c7; 
+    font-size: 12px; 
+    font-weight: 700; 
+    text-transform: uppercase; 
+    margin-bottom: 8px;
+}
+
+.outcome-btn-group {
+    display: flex; 
+    flex-direction: row;
+    gap: 12px; 
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.outcome-card {
+    flex: 1; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    padding: 14px; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    font-weight: 800; 
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.2s ease-in-out;
+    user-select: none;
+}
+
+/* HIDE THE NATIVE RADIO BUTTON DOT ENTIRELY */
+.outcome-card input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    margin: 0;
+}
+
+/* Default state wrappers when UNSELECTED */
+.win-card {
+    background: rgba(46, 213, 115, 0.03); 
+    border: 1px solid rgba(46, 213, 115, 0.15); 
+    color: rgba(46, 213, 115, 0.4);
+}
+
+.loss-card {
+    background: rgba(255, 71, 87, 0.03); 
+    border: 1px solid rgba(255, 71, 87, 0.15); 
+    color: rgba(255, 71, 87, 0.4);
+}
+
+/* Active Hover Transitions */
+.win-card:hover {
+    background: rgba(46, 213, 115, 0.08);
+    color: rgba(46, 213, 115, 0.8);
+    border-color: rgba(46, 213, 115, 0.4);
+}
+
+.loss-card:hover {
+    background: rgba(255, 71, 87, 0.08);
+    color: rgba(255, 71, 87, 0.8);
+    border-color: rgba(255, 71, 87, 0.4);
+}
+
+/* DYNAMIC CSS PSEUDO-SELECTOR DRIVEN STATES WHEN SELECTED */
+.win-card input[type="radio"]:checked + span {
+    color: #2ed573;
+}
+.win-card:has(input[type="radio"]:checked) {
+    background: rgba(46, 213, 115, 0.15); 
+    border: 1px solid #2ed573; 
+    color: #2ed573;
+    box-shadow: 0 0 12px rgba(46, 213, 115, 0.25);
+}
+
+.loss-card input[type="radio"]:checked + span {
+    color: #ff4757;
+}
+.loss-card:has(input[type="radio"]:checked) {
+    background: rgba(255, 71, 87, 0.15); 
+    border: 1px solid #ff4757; 
+    color: #ff4757;
+    box-shadow: 0 0 12px rgba(255, 71, 87, 0.25);
+}
+
+/* ==========================================================================
+   LANE FILTER NAVIGATION STYLING INTERFACE
+   ========================================================================== */
+.lane-filter-btn {
+    background: #121824;
+    color: #64748b; /* Sleek charcoal sub-color tone */
+    border: 1px solid #1c2638;
+    padding: 6px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.lane-filter-btn:hover {
+    color: #ffffff;
+    border-color: #23324a;
+    background: #162238;
+}
+
+/* Style for the currently active lane selection */
+.lane-filter-btn.active {
+    background: rgba(0, 242, 254, 0.1);
+    color: #00f2fe; /* Light Neon Blue indicator track matching your primary tier badges */
+    border-color: #00f2fe;
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.15);
+}
+
+/* ==========================================================================
+   TIER-LIST TARGET CHIP REDIRECTION HIGHLIGHT ENGINE
+   ========================================================================== */
+.card {
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Activates a temporary glowing animation track when jumped to via the hash anchor */
+.card:target {
+    animation: heroArrivalFlash 2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes heroArrivalFlash {
+    0% {
+        transform: scale(1.03);
+        border-color: #f3ad36;
+        box-shadow: 0 0 25px rgba(243, 173, 54, 0.6);
+    }
+    30% {
+        transform: scale(1.03);
+        border-color: #f3ad36;
+        box-shadow: 0 0 25px rgba(243, 173, 54, 0.6);
+    }
+    100% {
+        transform: scale(1);
+        /* Naturally fades back to your native layout definitions seamlessly */
+        border-color: #202e47;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+}
+
+/* ==========================================================================
+   WIKI PRO BUILDS DISCLAIMER COMPONENT
+   ========================================================================== */
+.wiki-disclaimer {
+    max-width: 1440px; /* Matches the exact grid threshold line of your dashboard */
+    margin: 0 auto 25px auto;
+    background: linear-gradient(90deg, rgba(243, 173, 54, 0.08) 0%, rgba(18, 24, 36, 0.5) 100%);
+    border: 1px solid #202e47;
+    border-left: 4px solid #f3ad36; /* Your signature gold accent bar */
+    border-radius: 4px;
+    padding: 14px 20px;
+    box-sizing: border-box;
+}
+
+.wiki-disclaimer span {
+    color: #8fa3c7;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.3px;
+    display: block;
+}
+
+.wiki-disclaimer strong {
+    color: #f3ad36; /* Highlights the title text string in gold */
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+/* Responsive adjustment for phone view templates */
+@media (max-width: 800px) {
+    .wiki-disclaimer {
+        margin: 0 10px 20px 10px;
+        padding: 12px 16px;
+    }
+    .wiki-disclaimer span {
+        font-size: 12px;
+    }
+}
+

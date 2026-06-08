@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MLBB Wiki - Admin Panel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="nav-container">
+        <h2 id="formTitle">Add New MLBB Hero</h2>
+        <a href="index.html" class="nav-link">← Back to Wiki</a>
+    </div>
+
+    <form id="heroForm">
+        <input type="hidden" id="editHeroId" value="">
+
+        <label>Hero Name:</label>
+        <input type="text" id="heroName" required placeholder="e.g., Ling, Claude, Lunox">
+
+        <label>Primary Role:</label>
+        <select id="heroRole">
+            <option value="Assassin">Assassin</option>
+            <option value="Mage">Mage</option>
+            <option value="Marksman">Marksman</option>
+            <option value="Fighter">Fighter</option>
+            <option value="Tank">Tank</option>
+            <option value="Support">Support</option>
+        </select>
+
+        <label>Secondary Role (Optional):</label>
+        <select id="heroSecondaryRole">
+            <option value="">None</option>
+            <option value="Assassin">Assassin</option>
+            <option value="Mage">Mage</option>
+            <option value="Marksman">Marksman</option>
+            <option value="Fighter">Fighter</option>
+            <option value="Tank">Tank</option>
+            <option value="Support">Support</option>
+        </select>
+
+        <label>Recommended Map Lane:</label>
+        <select id="heroLane" required>
+            <option value="Gold Lane">Gold Lane (Marksman / Scaling)</option>
+            <option value="EXP Lane">EXP Lane (Sustain / Fighter / Frontline)</option>
+            <option value="Mid Lane">Mid Lane (Mage / High Wave Clear)</option>
+            <option value="Jungle">Jungle (Retribution / Core Objective Controller)</option>
+            <option value="Roam">Roam (Tank / Support / Map Rotator)</option>
+        </select>
+        
+        <label>Meta Tier Placement:</label>
+        <select id="heroTier" required>
+            <option value="S+">S+ Tier (Overpowered / Must Ban)</option>
+            <option value="S">S Tier (Meta / Strong Choice)</option>
+            <option value="A">A Tier (Balanced / Situational)</option>
+            <option value="B">B Tier (Pocket Pick / Average)</option>
+            <option value="C">C Tier (Below Average / Needs Buff)</option>
+            <option value="D">D Tier (Underpowered / Out of Meta)</option>
+        </select>
+
+        <label>Equipment Build (Select 6 Items):</label>
+        <div class="item-grid">
+            <select id="item1" required><option value="">Select Item 1</option></select>
+            <select id="item2" required><option value="">Select Item 2</option></select>
+            <select id="item3" required><option value="">Select Item 3</option></select>
+            <select id="item4" required><option value="">Select Item 4</option></select>
+            <select id="item5" required><option value="">Select Item 5</option></select>
+            <select id="item6" required><option value="">Select Item 6</option></select>
+        </div>
+
+        <label>Recommended Battle Spell:</label>
+        <select id="battleSpell" required>
+            <option value="">Select Battle Spell</option>
+        </select>
+
+        <label>Base Emblem Setup:</label>
+        <select id="emblemBase" required><option value="">Select Base Emblem</option></select>
+
+        <label>Tier 1 Talent:</label>
+        <select id="emblemTier1" required><option value="">Select Tier 1 Talent</option></select>
+
+        <label>Tier 2 Talent:</label>
+        <select id="emblemTier2" required><option value="">Select Tier 2 Talent</option></select>
+
+        <label>Tier 3 Core Talent:</label>
+        <select id="emblemTier3" required><option value="">Select Tier 3 Core Talent</option></select>
+
+        <button type="submit" id="submitBtn" class="form-btn">Save Hero to Database</button>
+    </form>
+
+    <script src="admin.js"></script>
+    <script src="items.js"></script>
+    <script src="spells.js"></script>
+    <script src="emblems.js"></script>
+</body>
+</html>
