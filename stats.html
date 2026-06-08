@@ -10,23 +10,20 @@
 
     <h1>Match Statistics Dashboard</h1>
     
-    <!-- Clean, non-distracting navigation bar -->
     <div class="nav-container" style="border:none; justify-content:center; margin-bottom: 20px; gap: 12px;">
         <a href="index.html" class="nav-link">🏠 Back to Home</a>
     </div>
 
-    <!-- NEW: Dynamic Global Summary & Role Distribution Dashboard Row -->
+    <!-- Global Stats Summary Deck -->
     <div id="globalStatsSummaryDeck" style="max-width: 1400px; margin: 0 auto 30px auto; padding: 0 20px; display: flex; flex-direction: column; gap: 15px;">
         <div style="background: #121824; border: 1px solid #202e47; border-radius: 6px; padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; box-sizing: border-box;">
             
-            <!-- Overall KPIs Block -->
             <div style="display: flex; flex-direction: column; justify-content: center; border-right: 1px solid #1c2638; padding-right: 10px;">
                 <span style="color: #64748b; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">Global Performance</span>
                 <div style="font-size: 24px; font-weight: 800; color: #ffffff;" id="globalTotalGames">0 <span style="font-size: 13px; color: #8fa3c7; font-weight: 600;">Matches Played</span></div>
                 <div style="font-size: 18px; font-weight: 800; color: #f3ad36; margin-top: 2px;" id="globalWinRate">0% <span style="font-size: 11px; color: #64748b; font-weight: 700; text-transform: uppercase;">Total WR</span></div>
             </div>
 
-            <!-- Dynamic Role Picker Counter Badges -->
             <div style="grid-column: span 3; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: flex-start;">
                 <div style="width: 100%; color: #8fa3c7; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: -2px;">Role Allocation Counts:</div>
                 <div style="background: #0b0e14; border: 1px solid #1c2638; padding: 8px 14px; border-radius: 4px; font-size: 12px; font-weight: 700; color: #ffffff;">⚔️ Assassin: <span id="countRoleAssassin" style="color: #00f2fe; margin-left: 4px;">0</span></div>
@@ -69,16 +66,13 @@
             <!-- RECENT MATCH HISTORY TIMELINE FEED CONTAINER -->
             <div style="margin-top: 30px; border-top: 1px solid #202e47; padding-top: 20px;">
                 <h3 style="color: #8fa3c7; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;">🕒 Recent Match Logs (Latest 5)</h3>
-                <div id="recentHistoryFeed" style="display: flex; flex-direction: column; gap: 8px;">
-                    <!-- Dynamic history logs render here -->
-                </div>
+                <div id="recentHistoryFeed" style="display: flex; flex-direction: column; gap: 8px;"></div>
             </div>
         </div>
 
-        <!-- RIGHT MAIN WINDOW: METRICS MATRIX LEADERBOARD -->
+        <!-- RIGHT MAIN WINDOW: METRICS MATRIX LEADERBOARD & SYNC TOOL -->
         <div style="display: flex; flex-direction: column; gap: 20px;">
             <div class="card" style="min-height: auto; padding: 24px;">
-                
                 <div style="margin-bottom: 15px; border-bottom: 1px solid #202e47; padding-bottom: 8px;">
                     <h2 style="color: #ffffff; font-size: 1.4rem; margin: 0;">📊 Hero Performance Matrix</h2>
                 </div>
@@ -95,15 +89,24 @@
                                 <th onclick="sortMatrix('pickRate')" style="padding: 12px 8px; text-align: center; cursor: pointer; transition: color 0.2s;">Pick Rate ↕️</th>
                             </tr>
                         </thead>
-                        <tbody id="metricsTableBody" style="color: #cbd5e1; font-weight: 600;">
-                            <!-- Dynamic stats rows insert here -->
-                        </tbody>
+                        <tbody id="metricsTableBody" style="color: #cbd5e1; font-weight: 600;"></tbody>
                     </table>
                 </div>
             </div>
-            
-            <!-- RESET TRACKER BUTTON -->
-            <button id="resetStatsBtn" style="align-self: flex-end; background: transparent; color: #64748b; border: 1px solid #202e47; padding: 6px 12px; font-size: 11px; border-radius: 4px; cursor: pointer; font-weight: 700; text-transform: uppercase; transition: all 0.2s;">Wipe Match History Data</button>
+
+            <!-- ADDED: Clean local data management hub -->
+            <div class="card" style="min-height: auto; padding: 20px;">
+                <h3 style="color: #ffffff; font-size: 1.1rem; margin-top: 0; margin-bottom: 8px;">🔄 Cross-Device Data Sync Hub</h3>
+                <p style="color: #64748b; font-size: 12px; margin-bottom: 15px; margin-top:0;">To switch devices, click Generate Code, copy the text, and paste it into this box on your other device.</p>
+                
+                <textarea id="dataTransferArea" placeholder="Paste sync text code here..." style="width: 100%; height: 70px; background: #0b0e14; color: #00f2fe; border: 1px solid #1c2638; border-radius: 4px; padding: 10px; font-family: monospace; font-size: 11px; box-sizing: border-box; resize: none; outline: none;"></textarea>
+                
+                <div style="display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap;">
+                    <button id="generateCodeBtn" style="background: #f3ad36; color: #0b0e14; border: none; padding: 8px 16px; font-weight: 800; font-size: 11px; border-radius: 4px; cursor: pointer; text-transform: uppercase;">📤 Generate Code</button>
+                    <button id="importCodeBtn" style="background: #00f2fe; color: #0b0e14; border: none; padding: 8px 16px; font-weight: 800; font-size: 11px; border-radius: 4px; cursor: pointer; text-transform: uppercase;">📥 Import Code</button>
+                    <button id="resetStatsBtn" style="background: transparent; color: #64748b; border: 1px solid #202e47; padding: 8px 16px; font-size: 11px; border-radius: 4px; cursor: pointer; font-weight: 700; text-transform: uppercase; margin-left: auto;">Wipe Match Data</button>
+                </div>
+            </div>
         </div>
 
     </div>

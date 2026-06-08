@@ -4,6 +4,11 @@ document.addEventListener("DOMContentLoaded", function() {
     const tableBody = document.getElementById('metricsTableBody');
     const resetBtn = document.getElementById('resetStatsBtn');
     const historyFeed = document.getElementById('recentHistoryFeed');
+    
+    // Data Transfer DOM Handles
+    const transferArea = document.getElementById('dataTransferArea');
+    const generateBtn = document.getElementById('generateCodeBtn');
+    const importBtn = document.getElementById('importCodeBtn');
 
     // State Tracking Setup Configuration Variables
     let currentSortField = 'matches'; 
@@ -57,7 +62,6 @@ document.addEventListener("DOMContentLoaded", function() {
 
         timelineLogs.forEach(match => {
             const row = document.createElement('div');
-            
             row.style.display = "flex";
             row.style.alignItems = "center";
             row.style.justifyContent = "space-between";
@@ -111,7 +115,6 @@ document.addEventListener("DOMContentLoaded", function() {
         const currentMatchHistory = JSON.parse(localStorage.getItem('mlbbMatchHistory')) || [];
         const globalTotalMatches = currentMatchHistory.length;
 
-        // NEW: Global summary initialization parameters
         let macroWins = 0;
         const roleDistributionMap = {
             "Assassin": 0, "Mage": 0, "Marksman": 0, "Fighter": 0, "Tank": 0, "Support": 0
@@ -136,8 +139,6 @@ document.addEventListener("DOMContentLoaded", function() {
         currentMatchHistory.forEach(record => {
             if(heroStatsMap[record.heroName]) {
                 heroStatsMap[record.heroName].matches++;
-                
-                // Track macro wins for global WR dashboard cards
                 if (record.outcome === "WIN") {
                     heroStatsMap[record.heroName].wins++;
                     macroWins++;
@@ -145,27 +146,22 @@ document.addEventListener("DOMContentLoaded", function() {
                     heroStatsMap[record.heroName].losses++;
                 }
 
-                // Increment role picker matrices (supporting dual-roles)
                 const pRole = heroStatsMap[record.heroName].role;
                 const sRole = heroStatsMap[record.heroName].secondaryRole;
-                
                 if (roleDistributionMap[pRole] !== undefined) roleDistributionMap[pRole]++;
                 if (sRole && roleDistributionMap[sRole] !== undefined) roleDistributionMap[sRole]++;
             }
         });
 
-        // NEW: Dynamic DOM injection pass for upper macro tracker panel
         const calculatedGlobalWR = globalTotalMatches > 0 ? ((macroWins / globalTotalMatches) * 100).toFixed(1) : "0.0";
         document.getElementById('globalTotalGames').innerHTML = `${globalTotalMatches} <span style="font-size: 13px; color: #8fa3c7; font-weight: 600;">Matches Played</span>`;
         document.getElementById('globalWinRate').innerHTML = `${calculatedGlobalWR}% <span style="font-size: 11px; color: #64748b; font-weight: 700; text-transform: uppercase;">Total WR</span>`;
         
-        // Dynamically print counts onto role badges
         Object.keys(roleDistributionMap).forEach(roleKey => {
             const el = document.getElementById(`countRole${roleKey}`);
             if (el) el.innerText = roleDistributionMap[roleKey];
         });
 
-        // Map data properties perfectly for uniform structural access passes
         let performanceList = Object.keys(heroStatsMap).map(name => {
             const mCount = heroStatsMap[name].matches;
             const wCount = heroStatsMap[name].wins;
@@ -189,7 +185,6 @@ document.addEventListener("DOMContentLoaded", function() {
             };
         });
 
-        // GLOBAL MASTER LIST SORT: Sorts the entire collection uniformly based on currentSortField
         performanceList.sort((a, b) => {
             let factorA = a[currentSortField];
             let factorB = b[currentSortField];
@@ -204,7 +199,6 @@ document.addEventListener("DOMContentLoaded", function() {
             }
         });
 
-        // RENDER CORE ROWS UNIFORMLY: Loops smoothly down a single unified collection pass
         performanceList.forEach(data => {
             const winRateString = data.winRate.toFixed(1);
             const pickRateString = data.pickRate.toFixed(1);
@@ -242,6 +236,7 @@ document.addEventListener("DOMContentLoaded", function() {
         calculateAndRenderMetrics();
     };
 
+    // 4. Form submission handling
     if (matchForm) {
         matchForm.addEventListener('submit', function(e) {
             e.preventDefault();
@@ -271,12 +266,59 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
+    // 5. Wipe local history dataset
     if (resetBtn) {
         resetBtn.addEventListener('click', function() {
-            if(confirm("Are you sure? This will wipe all win/pick rates.")) {
+            if(confirm("Are you sure? This will wipe your history on this device.")) {
                 localStorage.removeItem('mlbbMatchHistory');
                 calculateAndRenderMetrics();
                 renderRecentHistoryTimeline();
+            }
+        });
+    }
+
+    // 6. EXPORT CODE LOGIC
+    if (generateBtn) {
+        generateBtn.addEventListener('click', function() {
+            const currentHistory = localStorage.getItem('mlbbMatchHistory') || "[]";
+            // Convert to simple Base64 to make it clean text block instead of scary raw JSON brackets
+            const encryptedCode = btoa(unescape(encodeURIComponent(currentHistory)));
+            
+            transferArea.value = encryptedCode;
+            transferArea.select();
+            document.execCommand('copy'); // Automatically copies it to device clipboard
+            alert("Sync code generated and copied to your clipboard! Share it with your other device.");
+        });
+    }
+
+    // 7. IMPORT CODE LOGIC
+    if (importBtn) {
+        importBtn.addEventListener('click', function() {
+            const codeInput = transferArea.value.trim();
+            if (!codeInput) {
+                alert("Please paste your text sync code into the text block first!");
+                return;
+            }
+
+            try {
+                // Decode text string back into standard readable local storage arrays
+                const decryptedString = decodeURIComponent(escape(atob(codeInput)));
+                const parsedHistory = JSON.parse(decryptedString);
+
+                if (!Array.isArray(parsedHistory)) {
+                    alert("Import Error: Invalid data structure framework pattern.");
+                    return;
+                }
+
+                if (confirm(`Overwrite local data? This will load ${parsedHistory.length} matches from your other device.`)) {
+                    localStorage.setItem('mlbbMatchHistory', JSON.stringify(parsedHistory));
+                    transferArea.value = "";
+                    calculateAndRenderMetrics();
+                    renderRecentHistoryTimeline();
+                    alert("Data synced successfully!");
+                }
+            } catch (e) {
+                alert("Invalid sync token. Make sure you copied the entire string from your other device.");
             }
         });
     }
